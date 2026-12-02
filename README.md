@@ -43,8 +43,9 @@ Versions are dates written `YYYY.M.D` without leading zeros (both browsers rejec
 ## Releases
 
 Prebuilt packages are on the GitHub releases page: a Chrome zip to load unpacked,
-and a Firefox `.xpi` signed by Mozilla as an unlisted add-on, which installs
-permanently by opening the file in Firefox.
+and a Firefox package. Releases are currently unsigned for Firefox, so load the
+zip as a temporary add-on from `about:debugging`; it is removed when Firefox
+restarts.
 
 To cut a release, bump `version` in `package.json` on a branch, merge it, then
 tag `main` with that version and push the tag:
@@ -54,10 +55,12 @@ git tag 2026.12.1
 git push origin 2026.12.1
 ```
 
-The release workflow checks the tag matches `package.json`, runs the checks,
-signs the Firefox package through AMO and publishes the release. It needs the
-repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`, an API key pair from
-addons.mozilla.org (Tools > Manage API Keys).
+The release workflow checks the tag matches `package.json`, runs the checks and
+publishes the release. To ship a Firefox build that installs permanently, add
+the repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`, an API key pair
+from your addons.mozilla.org account (Tools > Manage API Keys). With them set,
+the workflow has Mozilla sign the package as an unlisted add-on and attaches
+the `.xpi`; without them it attaches the unsigned zip.
 
 ## Data handling
 
