@@ -15,3 +15,11 @@ test("Chrome resolves callbacks and rejects runtime failures", async () => {
   scope.chrome.runtime.lastError = { message: "Tab closed" };
   await assert.rejects(evaluate("fixed expression", scope), /Tab closed/);
 });
+
+test("Edge uses the callback API even though it defines browser", async () => {
+  const scope = {
+    browser: { devtools: { inspectedWindow: { eval: async () => ({ available: false }) } } },
+    chrome: { runtime: {}, devtools: { inspectedWindow: { eval: (_, callback) => callback({ available: true }) } } },
+  };
+  assert.deepEqual(await evaluate("fixed expression", scope), { available: true });
+});
